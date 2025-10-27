@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="signup.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <div class="main">
+        <form onsubmit="signup(event)">
+            <fieldset>
+                <legend>Sign Up</legend>
+                <label for="email">Email</label>  <!-- ✅ Added label text -->
+                <input type="email" placeholder="Enter your email" id="email" required>
+                <label for="password">Password</label>  <!-- ✅ Added label text -->
+                <input type="password" placeholder="Enter your password" id="password" required>
+                <button type="submit">Sign Up</button>  <!-- ✅ Added type="submit" -->
+            </fieldset>
+        </form>
+        <p style="text-align: center; margin-top: 20px; color: white;">
+            Already have an account? <a href="./signin.html" style="color: #fff;">Sign In</a>
+        </p>
+    </div>
+
+    <script src="app.js" type="module"></script>
+    <script src="config.js" type="module"></script>
+</body>
+</html>

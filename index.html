@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">My Dashboard</div>
+            <div class="auth-buttons">
+                <button id="logoutBtn" class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="dashboard">
+                <div class="welcome-message">
+                    <h1 id="dashboardTitle">Welcome to Dashboard</h1>
+                    <p id="dashboardSubtitle">You are successfully logged in!</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Your cards remain the same -->
+                </div>
+            </div>
+            
+            <div class="user-panel">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <h3 id="userName">Loading...</h3>
+                    <p id="userEmail">Loading...</p>
+                </div>
+                
+                <div class="user-details">
+                    <p><strong>Registration Date:</strong> <span id="regDate">-</span></p>
+                    <p><strong>Last Login:</strong> <span id="lastLogin">-</span></p>
+                    <p><strong>Account Type:</strong> <span id="accountType">-</span></p>
+                    <p><strong>User ID:</strong> <span id="userId">-</span></p>
+                </div>
+                
+                <button class="btn btn-danger" style="width: 100%; margin-top: 20px;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="app.js" type="module"></script>
+    <script src="config.js" type="module"></script>
+
+     <script>
+        // Update dashboard with user info
+        import { auth, onAuthStateChanged } from './config.js';
+        
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('userName').textContent = user.displayName || 'User';
+                document.getElementById('userEmail').textContent = user.email;
+                document.getElementById('userAvatar').textContent = user.email?.charAt(0).toUpperCase() || 'U';
+                document.getElementById('userId').textContent = user.uid;
+                document.getElementById('welcomeUser').textContent = `Welcome, ${user.email}`;
+                document.getElementById('dashboardTitle').textContent = `Welcome, ${user.email}`;
+            }
+        });
+    </script>
+</body>
+</html>
